@@ -6,14 +6,16 @@ qemu-system-aarch64 \
   -smp 4 \
   -drive if=pflash,format=raw,readonly=on,file=/opt/homebrew/share/qemu/edk2-aarch64-code.fd \
   -drive file=lindisk.img,if=virtio,format=qcow2 \
-  -netdev user,id=unet,hostfwd=tcp::9000-:22 \
+  -netdev user,id=unet,hostfwd=tcp::2222-:22 \
   -cdrom $1 \
   -boot d \
   -device virtio-net-pci,netdev=unet \
-  -device virtio-keyboard-pci \
-  -device virtio-serial-pci \
-  -device virtserialport,chardev=spicechannel0,name=com.redhat.spice.0 \
-  -chardev spicevmc,id=spicechannel0,name=vdagent \
-  -device virtio-vga \
-  -spice port=5930,addr=127.0.0.1,disable-ticketing=on,gl=off \
-  -device usb-tablet
+  -device virtio-gpu-pci \
+  -device qemu-xhci \
+  -device usb-kbd \
+  -device usb-mouse \
+  -device usb-tablet \
+  -device virtio-serial-pci,id=virtio-serial0,max_ports=2 \
+  -chardev qemu-vdagent,id=vdagent,name=vdagent,clipboard=on,mouse=off \
+  -device virtserialport,chardev=vdagent,name=com.redhat.spice.0 \
+  -display cocoa,show-cursor=on

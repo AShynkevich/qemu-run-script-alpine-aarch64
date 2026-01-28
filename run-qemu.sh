@@ -9,10 +9,13 @@ qemu-system-aarch64 \
   -drive file=lindisk.img,if=virtio,format=qcow2 \
   -netdev user,id=unet,hostfwd=tcp::2222-:22 \
   -device virtio-net-pci,netdev=unet \
-  -device virtio-keyboard-pci \
-  -device virtio-serial-pci \
-  -device virtserialport,chardev=spicechannel0,name=com.redhat.spice.0 \
-  -chardev spicevmc,id=spicechannel0,name=vdagent \
-  -device virtio-vga \
-  -spice port=5930,addr=127.0.0.1,disable-ticketing=on,gl=off \
-  -device usb-tablet
+  -device virtio-gpu-pci \
+  -device virtio-serial-pci,id=virtio-serial0,max_ports=2 \
+  -chardev qemu-vdagent,id=vdagent,name=vdagent,clipboard=on,mouse=off \
+  -device virtserialport,chardev=vdagent,name=com.redhat.spice.0 \
+  -usb \
+  -device qemu-xhci,id=xhci \
+  -device usb-kbd,bus=xhci.0 \
+  -device usb-mouse,bus=xhci.0 \
+  -device usb-tablet,bus=xhci.0 \
+  -display cocoa,show-cursor=on,full-grab=on
